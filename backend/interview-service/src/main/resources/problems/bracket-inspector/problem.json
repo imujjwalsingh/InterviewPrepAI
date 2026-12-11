@@ -1,0 +1,24 @@
+{
+  "slug": "bracket-inspector",
+  "title": "Bracket Inspector",
+  "difficulty": "EASY",
+  "tags": ["stack", "strings"],
+  "timeLimitMs": 2000,
+  "memoryLimitMb": 256,
+  "comparator": "EXACT",
+  "sampleCount": 2,
+  "constraints": "- 1 ≤ t ≤ 100\n- 1 ≤ length of each line ≤ 10^4\n- Lines contain only the characters ( ) [ ] { } and lowercase letters a-z",
+  "referenceApproach": "Scan each line once with a stack of unmatched opening brackets, ignoring letters. A closing bracket must find a non-empty stack whose top is the matching opener; otherwise the line is unbalanced. At the end the stack must be empty. O(L) time and O(L) space per line. Repeatedly deleting adjacent pairs like '()' is O(L^2) and is the classic brute force to steer away from.",
+  "expectedTimeComplexity": "O(L) per line",
+  "expectedSpaceComplexity": "O(L)",
+  "hints": [
+    "When you meet a closing bracket, which opening bracket is the only one it is allowed to match?",
+    "Keep the opening brackets you have not matched yet on a stack; letters can simply be skipped.",
+    "For each character: if it is an opening bracket, push it. If it is a closing bracket, the stack must be non-empty and its top must be the matching opener; pop it, otherwise answer NO. After the scan, answer YES only if the stack is empty."
+  ],
+  "followUps": [
+    "How would you report the position of the first error instead of just YES or NO?",
+    "If there were only one bracket type, could you solve it in O(1) extra space?",
+    "How would you handle a single file that is far too large to fit in memory?"
+  ]
+}

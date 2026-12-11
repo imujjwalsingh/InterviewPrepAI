@@ -1,0 +1,24 @@
+{
+  "slug": "ledger-range-sums",
+  "title": "Ledger Range Sums",
+  "difficulty": "EASY",
+  "tags": ["prefix-sum", "arrays"],
+  "timeLimitMs": 2000,
+  "memoryLimitMb": 256,
+  "comparator": "EXACT",
+  "sampleCount": 2,
+  "constraints": "- 1 ≤ n, q ≤ 10^5\n- -10^9 ≤ a[i] ≤ 10^9\n- 1 ≤ l ≤ r ≤ n",
+  "referenceApproach": "Precompute prefix sums pre[0] = 0, pre[i] = pre[i-1] + a[i] in 64-bit integers, then answer each query as pre[r] - pre[l-1]. That is O(n + q) total. Summing each range directly is O(n*q), which is up to 10^10 operations. A range can total 10^14, so 32-bit integers overflow; the second sample exposes that.",
+  "expectedTimeComplexity": "O(n + q)",
+  "expectedSpaceComplexity": "O(n)",
+  "hints": [
+    "If you already knew the running total from day 1 up to every day, how could you get the total of any range of days?",
+    "Precompute prefix sums once in O(n); then every query becomes a single subtraction.",
+    "Build pre[0] = 0 and pre[i] = pre[i-1] + a[i] using 64-bit integers. Answer each query (l, r) with pre[r] - pre[l-1]. Collect the answers in a buffer and print them at the end."
+  ],
+  "followUps": [
+    "What if individual days could be corrected between queries?",
+    "How would you answer rectangle-sum queries on a 2D grid of values?",
+    "What if the ledger were too large for memory but the queries arrived sorted by l?"
+  ]
+}

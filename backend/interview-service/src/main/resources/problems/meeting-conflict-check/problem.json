@@ -1,0 +1,24 @@
+{
+  "slug": "meeting-conflict-check",
+  "title": "Double-Booked?",
+  "difficulty": "EASY",
+  "tags": ["sorting", "intervals"],
+  "timeLimitMs": 2000,
+  "memoryLimitMb": 256,
+  "comparator": "EXACT",
+  "sampleCount": 2,
+  "constraints": "- 1 ≤ n ≤ 10^5\n- 0 ≤ s < e ≤ 10^9\n- Meetings are half-open intervals [s, e)",
+  "referenceApproach": "Sort the meetings by start time. After sorting, an overlap exists if and only if some meeting starts strictly before the previous meeting (in sorted order) ends. When there are no adjacent overlaps the end times are non-decreasing, so comparing neighbours is enough. Meetings that touch at an endpoint (e == next s) do not conflict. This is O(n log n) time; comparing every pair is O(n^2).",
+  "expectedTimeComplexity": "O(n log n)",
+  "expectedSpaceComplexity": "O(n)",
+  "hints": [
+    "If the meetings were listed in chronological order, which pairs of meetings would you actually need to compare?",
+    "Sort by start time; after sorting, only neighbouring meetings can reveal an overlap.",
+    "Sort the meetings by start. For i from 2 to n, if start[i] < end[i-1] (strictly less) answer NO. If no such i exists, answer YES. Remember that a meeting ending at 10 and one starting at 10 do not overlap."
+  ],
+  "followUps": [
+    "How many rooms would you need so that every meeting can take place?",
+    "What if meetings were added one at a time and you had to reject a conflicting one immediately?",
+    "How would you find the longest free gap between the meetings?"
+  ]
+}

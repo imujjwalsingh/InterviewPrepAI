@@ -1,0 +1,24 @@
+{
+  "slug": "calm-streak",
+  "title": "Calm Streak",
+  "difficulty": "MEDIUM",
+  "tags": ["sliding-window", "hashing", "strings"],
+  "timeLimitMs": 2000,
+  "memoryLimitMb": 256,
+  "comparator": "EXACT",
+  "sampleCount": 2,
+  "constraints": "- 1 ≤ n ≤ 2·10^5\n- 1 ≤ k ≤ 26\n- The log consists of exactly n lowercase letters",
+  "referenceApproach": "Sliding window with a 26-entry count array and a running count of distinct letters. Extend the right end one letter at a time; while the window holds more than k distinct letters, shrink it from the left. Record the window whenever its length is strictly greater than the best so far; strictness keeps the leftmost window among ties. Each index enters and leaves the window at most once, so it runs in O(n) time with O(1) extra space for the fixed alphabet. Checking every start position is O(n^2) and times out.",
+  "expectedTimeComplexity": "O(n)",
+  "expectedSpaceComplexity": "O(1)",
+  "hints": [
+    "Suppose the stretch from l to r has too many distinct letters. Can any longer stretch that still starts at l be valid?",
+    "Use a sliding window with per-letter counts: grow it on the right, and shrink it from the left only while it holds more than k distinct letters.",
+    "Keep cnt[26] and distinct. For r from 0 to n-1: add s[r] (if its count becomes 1, distinct++). While distinct > k: remove s[l] (if its count becomes 0, distinct--) and l++. If r - l + 1 is strictly greater than the best length, store it and the start l. Print the best length and start + 1."
+  ],
+  "followUps": [
+    "What if you had to report the answer for every k from 1 to 26?",
+    "How would you adapt this to an endless stream where you may only keep the last W readings?",
+    "What changes if the readings are arbitrary integers instead of 26 letters?"
+  ]
+}

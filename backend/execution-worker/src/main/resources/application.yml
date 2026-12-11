@@ -1,0 +1,76 @@
+server:
+  port: ${WORKER_PORT:8081}
+
+spring:
+  application:
+    name: execution-worker
+  threads:
+    virtual:
+      enabled: true
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      acks: all
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      compression-type: zstd
+      properties:
+        enable.idempotence: true
+        max.request.size: 8388608
+    consumer:
+      group-id: execution-workers
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      # One job per poll; a Submit can legitimately take a minute or more, so the poll interval is generous.
+      max-poll-records: 1
+      properties:
+        max.poll.interval.ms: 600000
+        max.partition.fetch.bytes: 8388608
+    listener:
+      ack-mode: record
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
+      probes:
+        enabled: true
+
+worker:
+  id: ${WORKER_ID:${HOSTNAME:${COMPUTERNAME:local-worker}}}
+  # Containers this host runs at once. Kafka listener threads (consumer-concurrency) may exceed this; they wait.
+  max-parallel-executions: ${WORKER_MAX_PARALLEL:2}
+  consumer-concurrency: ${WORKER_CONSUMER_CONCURRENCY:2}
+  docker-binary: ${DOCKER_BINARY:docker}
+  images:
+    java: ${SANDBOX_IMAGE_JAVA:interviewprep/sandbox-java:21}
+    python: ${SANDBOX_IMAGE_PYTHON:interviewprep/sandbox-python:3.12}
+  sandbox:
+    pids-limit: 64
+    cpus: 1.0
+    workdir-tmpfs-mb: 64
+    tmp-tmpfs-mb: 16
+    min-container-memory-mb: 384
+    max-file-size-bytes: 33554432
+    max-container-ttl: 300s
+  limits:
+    start-timeout: 30s
+    upload-timeout: 10s
+    compile-timeout: 25s
+    # Added to (time limit + language start-up allowance) for each test, covering docker exec overhead.
+    exec-grace: 2s
+    stdout-min-capture-bytes: 65536
+    stdout-max-capture-bytes: 4194304
+    stderr-capture-bytes: 65536
+    display-output-bytes: 8192
+    stop-after-timeouts: 1
+
+logging:
+  level:
+    com.interviewprep: INFO
+    org.apache.kafka: WARN

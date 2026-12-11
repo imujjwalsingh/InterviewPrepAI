@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.interviewprep</groupId>
+        <artifactId>interviewprep-parent</artifactId>
+        <version>0.1.0</version>
+    </parent>
+
+    <artifactId>execution-contract</artifactId>
+    <name>execution-contract</name>
+    <description>
+        Kafka message records exchanged by interview-service and execution-worker. Plain Java records and enums,
+        no Spring and no Jackson annotations: both sides use tolerant readers (unknown fields are ignored),
+        so fields can be added without lock-step deployments.
+    </description>
+</project>

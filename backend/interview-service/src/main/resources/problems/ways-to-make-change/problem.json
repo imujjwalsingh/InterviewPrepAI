@@ -1,0 +1,24 @@
+{
+  "slug": "ways-to-make-change",
+  "title": "Ways to Make Change",
+  "difficulty": "MEDIUM",
+  "tags": ["dynamic-programming", "math"],
+  "timeLimitMs": 2000,
+  "memoryLimitMb": 256,
+  "comparator": "EXACT",
+  "sampleCount": 2,
+  "constraints": "- 1 ≤ n ≤ 100\n- 0 ≤ A ≤ 10^5\n- 1 ≤ c[i] ≤ 10^5, all denominations distinct\n- Print the answer modulo 1 000 000 007",
+  "referenceApproach": "Unbounded-knapsack counting: ways[0] = 1, then for each coin c (outer loop) and each amount x from c to A (inner loop), ways[x] += ways[x - c] modulo 1e9+7. Iterating coins in the outer loop counts each multiset exactly once. Swapping the loops counts ordered sequences, a classic bug. It runs in O(n*A) time with an O(A) array. Plain recursion over choices is exponential, and the modulus is needed because the count explodes (all coins 1..100 with A = 10^5).",
+  "expectedTimeComplexity": "O(n·A)",
+  "expectedSpaceComplexity": "O(A)",
+  "hints": [
+    "If you decide how many coins of the first denomination to use, what smaller problem is left?",
+    "Use dynamic programming over amounts, adding one denomination at a time, so that each combination is counted once no matter in which order its coins are listed.",
+    "Create ways[0..A] with ways[0] = 1. For each coin c: for x from c up to A: ways[x] = (ways[x] + ways[x - c]) mod 1 000 000 007. Print ways[A]. Keeping coins in the outer loop and amounts in the inner loop is what stops reorderings from being counted twice."
+  ],
+  "followUps": [
+    "What changes if the order of the coins matters, so 1+2 and 2+1 count as different ways?",
+    "How would you compute the minimum number of coins instead of the number of ways?",
+    "What if every denomination had a limited supply?"
+  ]
+}

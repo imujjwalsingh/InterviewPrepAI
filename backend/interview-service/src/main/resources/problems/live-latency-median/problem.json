@@ -1,0 +1,24 @@
+{
+  "slug": "live-latency-median",
+  "title": "Live Latency Median",
+  "difficulty": "HARD",
+  "tags": ["heap"],
+  "timeLimitMs": 800,
+  "memoryLimitMb": 256,
+  "comparator": "FLOAT_1E6",
+  "sampleCount": 2,
+  "constraints": "- 1 ≤ n ≤ 10^5\n- -10^9 ≤ x[i] ≤ 10^9\n- Answers within 10^-6 absolute or relative error are accepted",
+  "referenceApproach": "Two heaps: a max-heap 'low' with the smaller half and a min-heap 'high' with the larger half, kept so that low.size equals high.size or high.size + 1. Insert into low if x <= low.top, otherwise into high, then move one top element across if the sizes drift. The median is low.top for an odd count, or the average of both tops for an even count, computed in 64-bit to avoid overflow. That is O(log n) per measurement and O(n log n) overall. Re-sorting after every insert is O(n^2 log n) and times out; maintaining a sorted array is O(n^2).",
+  "expectedTimeComplexity": "O(n log n)",
+  "expectedSpaceComplexity": "O(n)",
+  "hints": [
+    "To report the median you only care about the middle of the data. Which values do you need fast access to after each insertion?",
+    "Keep the smaller half of the measurements in a max-heap and the larger half in a min-heap, rebalancing so their sizes never differ by more than one.",
+    "Insert x into the max-heap 'low' if low is empty or x <= low.top, otherwise into the min-heap 'high'. Then rebalance: if low has more than one extra element, move its top to high; if high is larger than low, move its top to low. The median is low.top when the count is odd, and (low.top + high.top) / 2 computed in 64-bit arithmetic when it is even."
+  ],
+  "followUps": [
+    "What if you needed the median of only the last W measurements (a sliding window)?",
+    "What if every measurement were an integer between 0 and 100?",
+    "How would you support removing a measurement that turned out to be bogus?"
+  ]
+}

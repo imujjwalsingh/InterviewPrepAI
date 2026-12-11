@@ -1,0 +1,41 @@
+spring:
+  ai:
+    model:
+      chat: none   # scripted interviewer: deterministic, no external calls
+
+interviewprep:
+  security:
+    jwt:
+      secret: integration-test-secret-integration-test-secret
+  admin:
+    email: admin@test.local
+    password: admin-password-123
+  interviewer:
+    intro-delay: 0ms
+    heartbeat: PT1H
+  session:
+    timer-interval: PT1H
+  submission:
+    sweep-interval: PT1H
+  rate-limit:
+    policies:
+      login:
+        limit: 1000
+        window: 1m
+      session-start:
+        limit: 1000
+        window: 1m
+      execution:
+        limit: 1000
+        window: 1m
+      chat:
+        limit: 1000
+        window: 1m
+      snapshot:
+        limit: 1000
+        window: 1m
+
+logging:
+  level:
+    com.interviewprep: INFO
+    org.apache.kafka: WARN

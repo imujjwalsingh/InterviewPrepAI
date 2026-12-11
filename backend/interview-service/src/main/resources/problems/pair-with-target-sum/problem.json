@@ -1,0 +1,24 @@
+{
+  "slug": "pair-with-target-sum",
+  "title": "Pair With Target Sum",
+  "difficulty": "EASY",
+  "tags": ["arrays", "hashing"],
+  "timeLimitMs": 2000,
+  "memoryLimitMb": 256,
+  "comparator": "EXACT",
+  "sampleCount": 2,
+  "constraints": "- 2 ≤ n ≤ 10^5\n- -10^9 ≤ a[i] ≤ 10^9\n- -10^9 ≤ target ≤ 10^9",
+  "referenceApproach": "Single left-to-right pass with a hash map from weight to the first index where that weight appeared. At position j look up target - a[j]; the first hit gives the smallest j, and storing only the first occurrence of each weight gives the smallest i. Insert a[j] only after the lookup so an element never pairs with itself. This is O(n) time and O(n) space; checking all pairs is O(n^2) and too slow for n = 10^5.",
+  "expectedTimeComplexity": "O(n)",
+  "expectedSpaceComplexity": "O(n)",
+  "hints": [
+    "For a fixed crate j, what exact weight would its partner need to have, and how could you check quickly whether you have already seen such a crate?",
+    "Walk the row once and remember the weights you have passed in a hash map, so each 'have I seen the complement?' check is O(1).",
+    "Keep a map from weight to the first index where it appeared. For j from 1 to n: compute need = target - a[j]; if need is in the map, answer (map[need], j) and stop. Otherwise record a[j] -> j, but only if a[j] is not in the map yet. If the loop ends without a hit, answer -1 -1."
+  ],
+  "followUps": [
+    "How would your approach change if the weights were already sorted and you had to use O(1) extra space?",
+    "What if the weights arrived as an unbounded stream and you had to report the first matching pair as soon as it appears?",
+    "How would you count all pairs (i < j) with the target sum instead of finding one?"
+  ]
+}

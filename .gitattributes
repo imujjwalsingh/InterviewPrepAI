@@ -1,0 +1,11 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+# Shell scripts and test data must stay LF: they run inside Linux containers / are compared byte for byte.
+*.sh text eol=lf
+*.in text eol=lf
+*.out text eol=lf
+*.png binary
+*.jpg binary
+*.jar binary

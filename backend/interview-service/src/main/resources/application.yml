@@ -1,0 +1,138 @@
+# interview-service. Every value can be overridden with an environment variable (see .env.example / README).
+server:
+  port: ${SERVER_PORT:8080}
+  shutdown: graceful
+
+spring:
+  application:
+    name: interview-service
+  threads:
+    virtual:
+      enabled: true
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/interviewprep}
+    username: ${DB_USERNAME:interviewprep}
+    password: ${DB_PASSWORD:interviewprep}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    locations: classpath:db/migration
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      acks: all
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      # Requests carry test data inline: compress, and allow messages up to the topic's 8 MB limit.
+      compression-type: zstd
+      properties:
+        enable.idempotence: true
+        max.request.size: 8388608
+    consumer:
+      group-id: interview-service
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      properties:
+        max.partition.fetch.bytes: 8388608
+    listener:
+      ack-mode: record
+  ai:
+    # The interviewer uses Claude when INTERVIEWPREP_CHAT_PROVIDER=anthropic (and ANTHROPIC_API_KEY is set).
+    # With "none" the scripted interviewer runs, so everything works offline. Unused model types are switched off.
+    model:
+      chat: ${INTERVIEWPREP_CHAT_PROVIDER:none}
+      embedding: none
+      image: none
+      moderation: none
+      audio:
+        speech: none
+        transcription: none
+    anthropic:
+      api-key: ${ANTHROPIC_API_KEY:}
+      chat:
+        model: ${ANTHROPIC_MODEL:claude-opus-5-5}
+        max-tokens: 4096
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
+
+interviewprep:
+  security:
+    jwt:
+      secret: ${JWT_SECRET:local-dev-secret-do-not-use-in-prod-0123456789}
+      issuer: interviewprep
+      # Longer than any interview, so a token never expires mid-session (no refresh flow in this module).
+      access-token-ttl: ${JWT_TTL:12h}
+    cors:
+      allowed-origins: ${CORS_ORIGINS:http://localhost:5173,http://localhost:3000}
+  admin:
+    email: ${ADMIN_EMAIL:admin@interviewprep.local}
+    password: ${ADMIN_PASSWORD:admin12345}
+  problems:
+    seed: ${PROBLEMS_SEED:true}
+  session:
+    duration-min: ${SESSION_DURATION_MIN:45}
+    max-code-bytes: 65536
+    max-message-chars: 4000
+    languages: ${SESSION_LANGUAGES:JAVA,PYTHON}
+    expiry-grace: 30s
+  submission:
+    # Must exceed queue wait + the slowest execution (compile + all tests); a late real result still wins.
+    stuck-after: 3m
+  interviewer:
+    idle-nudge-after: 5m
+    intervention-cooldown: 4m
+    failure-streak: 3
+    direction-check-interval: 3m
+    direction-min-new-lines: 10
+    recent-messages: 12
+    summarize-after: 6
+    max-code-chars: 6000
+    intro-delay: 1500ms
+    stream-timeout: 90s
+  rate-limit:
+    policies:
+      login:
+        limit: 10
+        window: 5m
+      session-start:
+        limit: 20
+        window: 1h
+      execution:
+        limit: 10
+        window: 1m
+      chat:
+        limit: 30
+        window: 1m
+      snapshot:
+        limit: 12
+        window: 1m
+
+logging:
+  level:
+    com.interviewprep: INFO
+    org.apache.kafka: WARN

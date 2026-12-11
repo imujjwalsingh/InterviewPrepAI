@@ -1,0 +1,24 @@
+{
+  "slug": "skyline-billboard",
+  "title": "Billboard on the Skyline",
+  "difficulty": "HARD",
+  "tags": ["stack", "arrays"],
+  "timeLimitMs": 1000,
+  "memoryLimitMb": 256,
+  "comparator": "EXACT",
+  "sampleCount": 2,
+  "constraints": "- 1 ≤ n ≤ 2·10^5\n- 0 ≤ h[i] ≤ 10^9\n- The answer can exceed 2^31, use 64-bit integers",
+  "referenceApproach": "Monotonic stack of indices with increasing heights. For each building (plus a height-0 sentinel at the end), pop while the stack top is taller than the current height. A popped bar t is the shortest bar of the maximal rectangle bounded by the new stack top on the left and the current index on the right. Its area is h[t] * (i - left - 1), where left is -1 if the stack is empty. Every index is pushed and popped once, so it runs in O(n). Checking all pairs, or expanding left and right from every bar, is O(n^2) and times out. Areas reach about 2*10^14, so 32-bit integers overflow, which sample 2 shows.",
+  "expectedTimeComplexity": "O(n)",
+  "expectedSpaceComplexity": "O(n)",
+  "hints": [
+    "Suppose a building is the shortest one inside the billboard rectangle. How far to the left and to the right could the rectangle stretch?",
+    "For every building you need the nearest strictly shorter building on each side. A monotonic stack finds all of them in O(n) total.",
+    "Scan left to right with a stack of indices whose heights increase, and treat position n as an extra building of height 0. While the current height is lower than the height at the stack top, pop index t: the rectangle has height h[t] and width i - (index now on top of the stack) - 1, or width i if the stack became empty. Keep the maximum area in 64-bit, then push i."
+  ],
+  "followUps": [
+    "How would you find the largest rectangle made only of 1s in a binary matrix?",
+    "What if every building had its own width instead of width 1?",
+    "A divide-and-conquer solution splits at the shortest bar. What is its worst case, and how could you fix it?"
+  ]
+}

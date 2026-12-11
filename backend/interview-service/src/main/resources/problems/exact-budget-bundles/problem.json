@@ -1,0 +1,24 @@
+{
+  "slug": "exact-budget-bundles",
+  "title": "Exact Budget Bundles",
+  "difficulty": "MEDIUM",
+  "tags": ["backtracking"],
+  "timeLimitMs": 2000,
+  "memoryLimitMb": 256,
+  "comparator": "UNORDERED_LINES",
+  "sampleCount": 2,
+  "constraints": "- 1 ≤ n ≤ 30\n- 1 ≤ B ≤ 200\n- 1 ≤ p[i] ≤ 100\n- The number of distinct bundles M is at most 2000",
+  "referenceApproach": "Sort the prices and backtrack: dfs(start, remaining) tries each index i >= start as the next item. When price[i] exceeds the remaining budget the loop stops, because every later price is at least as large. To avoid duplicate bundles, skip price[i] when it equals price[i-1] at the same decision level (i > start). Bundles are generated in non-decreasing order automatically. Worst case is exponential, but pruning keeps the search near the number of partial sums not exceeding B. Enumerating all 2^n subsets (10^9 for n = 30) times out.",
+  "expectedTimeComplexity": "O(2^n) worst case, heavily pruned by sorting",
+  "expectedSpaceComplexity": "O(n) recursion depth plus output",
+  "hints": [
+    "If the prices are sorted, how can you tell early that the partial bundle you are building can never hit the budget exactly?",
+    "Backtrack over the sorted prices, choosing items in increasing index order. Stop as soon as the next price exceeds the remaining budget, and skip equal prices at the same decision level so the same bundle isn't produced twice.",
+    "Sort the prices. dfs(start, remaining): if remaining is 0, record the current bundle. For i from start to n-1: if i > start and price[i] equals price[i-1], skip it; if price[i] > remaining, break out of the loop; otherwise add price[i] to the bundle, call dfs(i + 1, remaining - price[i]), then remove it. Print the number of bundles, then the bundles."
+  ],
+  "followUps": [
+    "How would you only count the bundles, without listing them, if B could be as large as 10^5?",
+    "What changes if each gadget could be bought any number of times?",
+    "How would you find a single bundle with the fewest items?"
+  ]
+}

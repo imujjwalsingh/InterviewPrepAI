@@ -1,0 +1,24 @@
+{
+  "slug": "typo-distance",
+  "title": "Typo Distance",
+  "difficulty": "HARD",
+  "tags": ["dynamic-programming", "strings"],
+  "timeLimitMs": 2000,
+  "memoryLimitMb": 256,
+  "comparator": "EXACT",
+  "sampleCount": 2,
+  "constraints": "- 1 ≤ |A|, |B| ≤ 5000\n- A and B consist of lowercase letters",
+  "referenceApproach": "Classic edit-distance DP. dp[i][j] is the minimum number of edits turning the first i characters of A into the first j characters of B, with dp[i][0] = i and dp[0][j] = j. If A[i-1] == B[j-1], dp[i][j] = dp[i-1][j-1]; otherwise it is 1 + min(delete dp[i-1][j], insert dp[i][j-1], replace dp[i-1][j-1]). Each row depends only on the previous one, so two rolling rows give O(|A|*|B|) time (25 million cells) and O(|B|) memory. Plain recursion over the three choices is exponential and only works with memoisation.",
+  "expectedTimeComplexity": "O(|A|·|B|)",
+  "expectedSpaceComplexity": "O(min(|A|, |B|))",
+  "hints": [
+    "If you knew the answer for every pair of shorter prefixes of A and B, how could the last character of each prefix extend it?",
+    "Define dp[i][j] as the minimum number of edits turning the first i characters of A into the first j characters of B, and fill the table from smaller prefixes to larger ones.",
+    "Set dp[i][0] = i and dp[0][j] = j. For each i and j: if A[i-1] equals B[j-1], dp[i][j] = dp[i-1][j-1]; otherwise dp[i][j] = 1 + min(dp[i-1][j], dp[i][j-1], dp[i-1][j-1]), which correspond to delete, insert and replace. The answer is dp[|A|][|B|]. Each row only needs the previous one, so two arrays are enough."
+  ],
+  "followUps": [
+    "How would you also output the actual sequence of edits?",
+    "What changes if a replacement costs 2 while inserts and deletes cost 1?",
+    "If you only need to know whether the distance is at most k, can you beat O(|A|·|B|)?"
+  ]
+}

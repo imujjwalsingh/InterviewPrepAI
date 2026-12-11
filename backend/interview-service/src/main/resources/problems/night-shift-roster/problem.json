@@ -1,0 +1,24 @@
+{
+  "slug": "night-shift-roster",
+  "title": "Night Shift Roster",
+  "difficulty": "HARD",
+  "tags": ["trees", "dynamic-programming"],
+  "timeLimitMs": 2000,
+  "memoryLimitMb": 256,
+  "comparator": "EXACT",
+  "sampleCount": 2,
+  "constraints": "- 1 ≤ n ≤ 2·10^5\n- 0 ≤ a[i] ≤ 10^4\n- The managers form a tree rooted at employee 1; manager labels are arbitrary (a manager's number can be larger than their report's)\n- The hierarchy can be up to n levels deep",
+  "referenceApproach": "This is a maximum-weight independent set on a tree, solved with DP. Build children lists from the manager array. For each employee v keep take[v] = a[v] + sum of skip[c] over children c, and skip[v] = sum of max(take[c], skip[c]); the answer is max(take[1], skip[1]). Process vertices in reverse BFS order from the root so children are finished before their manager. This avoids recursion, which matters because the hierarchy can be a 200,000-long chain, and labels are arbitrary, so index order is not a valid processing order. O(n) time and memory. Trying all subsets is exponential.",
+  "expectedTimeComplexity": "O(n)",
+  "expectedSpaceComplexity": "O(n)",
+  "hints": [
+    "Look at a single employee and their whole sub-team. What two situations can the sub-team be in, depending on whether that employee works the shift?",
+    "Use DP on the tree: for every employee compute the best total of their sub-team when they are on the shift and when they are not, combining the children's values bottom-up.",
+    "Build children lists from the manager array. Compute a BFS order starting at employee 1 and process it in reverse, so every child is handled before its manager. take[v] = a[v] + sum of skip[c], and skip[v] = sum of max(take[c], skip[c]) over the children c. The answer is max(take[1], skip[1]). Use loops rather than recursion, because the hierarchy can be 200,000 levels deep."
+  ],
+  "followUps": [
+    "How would you also output which employees end up on the roster?",
+    "What if the rule were that no two chosen employees may be within two reporting steps of each other?",
+    "What if the 'cannot work together' relation were an arbitrary graph instead of a tree?"
+  ]
+}

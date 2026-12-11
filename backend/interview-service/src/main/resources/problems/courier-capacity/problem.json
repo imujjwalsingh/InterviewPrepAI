@@ -1,0 +1,24 @@
+{
+  "slug": "courier-capacity",
+  "title": "Courier Van Capacity",
+  "difficulty": "MEDIUM",
+  "tags": ["binary-search", "greedy"],
+  "timeLimitMs": 2000,
+  "memoryLimitMb": 256,
+  "comparator": "EXACT",
+  "sampleCount": 2,
+  "constraints": "- 1 ≤ d ≤ n ≤ 10^5\n- 1 ≤ w[i] ≤ 10^4",
+  "referenceApproach": "Feasibility is monotonic: if capacity C finishes within d days, every larger capacity does too. Binary search C between max(w), since every parcel must fit, and sum(w), which ships everything in one day. For a candidate C, simulate greedily: keep loading the next parcel while the day's total stays at most C, otherwise start a new day; then compare the day count with d. Filling each day as much as possible is optimal for a fixed C. This is O(n log(sum w)) time. Trying every capacity from max(w) upward is O(n * sum) and times out.",
+  "expectedTimeComplexity": "O(n log W) where W = sum of weights",
+  "expectedSpaceComplexity": "O(n)",
+  "hints": [
+    "If a van with capacity C can finish within d days, what can you say about a van with capacity C + 1?",
+    "Binary search on the capacity, between the heaviest parcel and the total weight, and use a greedy simulation to count the days a given capacity needs.",
+    "Set lo = max weight and hi = total weight. While lo < hi: mid = (lo + hi) / 2; count days by loading parcels in order and starting a new day whenever the next parcel would push the day's load above mid. If the count is at most d set hi = mid, otherwise lo = mid + 1. The answer is lo."
+  ],
+  "followUps": [
+    "Why is loading each day as fully as possible optimal for a fixed capacity?",
+    "What if the parcels could be reordered freely before loading?",
+    "What if every day had its own capacity limit?"
+  ]
+}

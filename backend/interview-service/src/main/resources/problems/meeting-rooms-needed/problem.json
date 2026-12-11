@@ -1,0 +1,24 @@
+{
+  "slug": "meeting-rooms-needed",
+  "title": "How Many Rooms?",
+  "difficulty": "MEDIUM",
+  "tags": ["intervals", "heap", "greedy"],
+  "timeLimitMs": 1000,
+  "memoryLimitMb": 256,
+  "comparator": "EXACT",
+  "sampleCount": 2,
+  "constraints": "- 1 ≤ n ≤ 10^5\n- 0 ≤ s < e ≤ 10^9\n- Meetings are half-open intervals [s, e)",
+  "referenceApproach": "Sort meetings by start time and keep a min-heap of the end times of rooms currently in use. For each meeting, if the earliest-ending room is free by its start (end <= start), pop it so the room is reused; then push this meeting's end. The answer is the maximum heap size, which equals the maximum number of simultaneous meetings. That is O(n log n). An equivalent alternative sweeps two separately sorted arrays of starts and ends with two pointers. Counting overlaps pairwise is O(n^2) and times out on the largest tests.",
+  "expectedTimeComplexity": "O(n log n)",
+  "expectedSpaceComplexity": "O(n)",
+  "hints": [
+    "At the moment a meeting starts, which of the earlier meetings are still occupying a room?",
+    "Process meetings in order of start time and keep the end times of the rooms in use in a min-heap, so the room that frees up first is always on top.",
+    "Sort by start. For each meeting: if the heap is not empty and its smallest end time is less than or equal to this start, pop it (that room gets reused). Push this meeting's end time. The answer is the largest size the heap ever reaches."
+  ],
+  "followUps": [
+    "Can you solve it without a heap, using two sorted arrays?",
+    "How would you also output which room each meeting is assigned to?",
+    "What if meetings arrive online and each must be assigned a room immediately?"
+  ]
+}

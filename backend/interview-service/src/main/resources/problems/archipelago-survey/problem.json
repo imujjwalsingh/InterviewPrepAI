@@ -1,0 +1,24 @@
+{
+  "slug": "archipelago-survey",
+  "title": "Archipelago Survey",
+  "difficulty": "MEDIUM",
+  "tags": ["graphs"],
+  "timeLimitMs": 2000,
+  "memoryLimitMb": 256,
+  "comparator": "EXACT",
+  "sampleCount": 2,
+  "constraints": "- 1 ≤ r, c ≤ 1000\n- Every grid row has exactly c characters, each '#' (land) or '.' (water)",
+  "referenceApproach": "Treat land cells as graph nodes with edges to their 4 orthogonal land neighbours. Scan the grid; every unvisited land cell starts a new island, which is flood-filled with BFS using an explicit int queue, counting its cells and marking them visited. Track the island count and the largest size. It is O(r*c) time and space. Recursive DFS overflows the stack on long snake-shaped islands (up to ~500k cells deep), so an explicit queue or stack is the robust choice. Diagonal neighbours do not connect.",
+  "expectedTimeComplexity": "O(r·c)",
+  "expectedSpaceComplexity": "O(r·c)",
+  "hints": [
+    "Starting from one land cell, how would you discover every cell that belongs to the same island?",
+    "Scan the grid; each time you reach land that hasn't been visited yet, you've found a new island, so flood-fill it with BFS or DFS and count its cells.",
+    "For every cell: if it is land and unvisited, increase the island count, push it onto an explicit queue and mark it visited. While the queue is non-empty, pop a cell, add 1 to the island size, and push each unvisited land neighbour (up, down, left, right), marking it visited when you push. Update the largest size after each island. Avoid recursion, because an island can snake through the whole grid."
+  ],
+  "followUps": [
+    "How would you count islands if the image streamed in one row at a time and could not be stored?",
+    "What if water cells turned into land one at a time and you had to report the island count after every change?",
+    "How does allowing diagonal connections change the solution?"
+  ]
+}

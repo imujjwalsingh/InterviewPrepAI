@@ -1,0 +1,24 @@
+{
+  "slug": "signal-palindrome",
+  "title": "Signal Palindrome",
+  "difficulty": "EASY",
+  "tags": ["two-pointers", "strings"],
+  "timeLimitMs": 2000,
+  "memoryLimitMb": 256,
+  "comparator": "EXACT",
+  "sampleCount": 2,
+  "constraints": "- 1 ≤ |S| ≤ 2·10^5\n- S consists of printable ASCII characters (codes 32 to 126), including spaces",
+  "referenceApproach": "Two pointers from both ends moving inwards. Each pointer skips characters that are not ASCII letters or digits, and the two characters are compared after lower-casing letters. A mismatch means NO; if the pointers meet, the answer is YES. This is O(n) time and O(1) extra space, with no cleaned copy of the string. Watch for '0P': a digit never equals a letter, and a string with no letters or digits at all counts as a palindrome.",
+  "expectedTimeComplexity": "O(n)",
+  "expectedSpaceComplexity": "O(1)",
+  "hints": [
+    "Do you actually need to build a cleaned-up copy of the message to answer the question?",
+    "Use two pointers that move towards each other, skipping every character that does not count.",
+    "Put i at the start and j at the end. While i < j: move i forward past characters that are not letters or digits, move j backwards the same way, then compare the two characters case-insensitively. If they differ answer NO; otherwise step both pointers inwards. If the loop finishes, answer YES."
+  ],
+  "followUps": [
+    "What if you were allowed to delete at most one counted character to make it a palindrome?",
+    "How would you handle full Unicode text instead of ASCII?",
+    "How would you find the longest palindromic stretch inside the message?"
+  ]
+}

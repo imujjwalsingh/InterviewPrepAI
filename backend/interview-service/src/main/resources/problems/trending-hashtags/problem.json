@@ -1,0 +1,24 @@
+{
+  "slug": "trending-hashtags",
+  "title": "Trending Hashtags",
+  "difficulty": "MEDIUM",
+  "tags": ["heap", "hashing", "sorting"],
+  "timeLimitMs": 2000,
+  "memoryLimitMb": 256,
+  "comparator": "EXACT",
+  "sampleCount": 2,
+  "constraints": "- 1 ≤ n ≤ 10^5\n- Each tag consists of 1 to 10 lowercase letters\n- 1 ≤ k ≤ number of distinct tags",
+  "referenceApproach": "Count occurrences with a hash map in one pass. Keep a min-heap of size k ordered by 'weakness': a lower count is weaker, and with equal counts the alphabetically later tag is weaker. Push every distinct tag and pop whenever the heap grows beyond k. Popping everything at the end gives the answer weakest-first, so print it in reverse. This is O(n + m log k) for m distinct tags; sorting all distinct tags (O(m log m)) is also acceptable. Counting each tag by rescanning the list is O(n^2) and times out. Tie-breaking by name is where most bugs are.",
+  "expectedTimeComplexity": "O(n + m log k)",
+  "expectedSpaceComplexity": "O(m)",
+  "hints": [
+    "Before ranking anything, what do you need to know about each distinct tag?",
+    "Count with a hash map, then keep only the best k tags using a heap of size k (or sort the distinct tags with a custom comparator).",
+    "Count occurrences in a map. Push each (tag, count) into a min-heap ordered so that the weakest entry is on top: the lower count, or for equal counts the tag that comes later alphabetically. Whenever the heap holds more than k entries, pop. Finally pop everything and print in reverse order."
+  ],
+  "followUps": [
+    "What if the feed never ends and you need the top k tags of the last hour?",
+    "What if the set of distinct tags is too large for one machine's memory?",
+    "When is sorting all distinct tags preferable to maintaining a heap?"
+  ]
+}
